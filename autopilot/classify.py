@@ -73,7 +73,7 @@ def classify_llm(subject: str, body: str, call=None) -> Classification:
     base = classify_rules(subject, body)
     if call is None:
         call = _anthropic_call
-        if not os.environ.get("ANTHROPIC_API_KEY"):
+        if not (os.environ.get("ANTHROPIC_API_KEY") and os.environ.get("AUTOPILOT_MODEL")):
             return base
     prompt = (
         "You label customer emails for a design-and-print company.\n"
@@ -102,7 +102,7 @@ def _anthropic_call(prompt: str) -> str:  # pragma: no cover - network
     req = urllib.request.Request(
         "https://api.anthropic.com/v1/messages",
         data=json.dumps({
-            "model": os.environ.get("AUTOPILOT_MODEL", "claude-haiku-4-5"),
+            "model": os.environ["AUTOPILOT_MODEL"],
             "max_tokens": 50,
             "messages": [{"role": "user", "content": prompt}],
         }).encode(),

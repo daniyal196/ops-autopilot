@@ -16,7 +16,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--inbox", default="data/inbox.jsonl")
     p.add_argument("--orders", default="data/orders.json")
     p.add_argument("--out", default="out")
-    p.add_argument("--llm", action="store_true", help="classify with an LLM (needs ANTHROPIC_API_KEY)")
+    p.add_argument("--llm", action="store_true", help="classify with an LLM (needs ANTHROPIC_API_KEY and AUTOPILOT_MODEL)")
     a = p.parse_args(argv)
 
     cfg = load_config(a.config)
