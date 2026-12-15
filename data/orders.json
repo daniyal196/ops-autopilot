@@ -1,0 +1,10 @@
+{
+  "ORD-1001": {"package": "Basic", "revisions_used": 1, "product": "logo"},
+  "ORD-1002": {"package": "Premium", "revisions_used": 0, "product": "logo"},
+  "ORD-1003": {"package": "Executive", "revisions_used": 4, "product": "logo"},
+  "ORD-1004": {"package": "Basic", "revisions_used": 2, "product": "logo"},
+  "ORD-1005": {"package": "Premium", "revisions_used": 1, "product": "business cards"},
+  "ORD-1006": {"package": "Complex", "revisions_used": 2, "product": "logo + mascot"},
+  "ORD-1007": {"package": "Premium", "revisions_used": 0, "product": "website"},
+  "ORD-1008": {"package": "Basic", "revisions_used": 0, "product": "yard signs"}
+}

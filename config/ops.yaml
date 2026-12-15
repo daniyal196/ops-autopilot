@@ -1,0 +1,50 @@
+# Operating rules for the inbox. Ops owns this file, not engineering:
+# change a team, an SLA or an approval rule here and the system follows it.
+
+business_hours:
+  start: 9      # local hour, inclusive
+  end: 18       # local hour, exclusive
+
+packages:       # revisions included per logo package
+  basic: 2
+  premium: 3
+  executive: 4
+  complex: 4
+
+categories:
+  new_order:
+    team: Sales
+    first_response_minutes: 30
+    needs_approval: false
+  order_status:
+    team: Customer Success
+    first_response_minutes: 30
+    needs_approval: false
+  revision_request:
+    team: Design
+    first_response_minutes: 60
+    needs_approval: false
+  print_issue:
+    team: Production
+    first_response_minutes: 60
+    needs_approval: true      # reprints cost money
+  billing_refund:
+    team: Finance
+    first_response_minutes: 120
+    needs_approval: true      # money never moves without a human
+  complaint:
+    team: Customer Success Lead
+    first_response_minutes: 30
+    needs_approval: true      # a person answers angry customers
+  review_alert:
+    team: Customer Success Lead
+    first_response_minutes: 1440
+    needs_approval: true      # public replies are reviewed
+  other:
+    team: Customer Success
+    first_response_minutes: 120
+    needs_approval: false
+
+escalate_if:
+  angry: true                 # angry tone always goes to a person
+  over_revision_limit: true   # beyond the package: consultant decides
